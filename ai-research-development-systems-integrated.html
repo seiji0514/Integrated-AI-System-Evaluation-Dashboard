@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>研究開発（医療系）・科学技術AIシステム群統合センター - 医療・科学技術ソリューション</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #1f2937;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 25%, #cbd5e1 50%, #94a3b8 75%, #64748b 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px;
+        }
+
+        /* 戻るボタン */
+        .back-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .back-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+        }
+
+        .back-button::before {
+            content: '← ';
+            margin-right: 5px;
+        }
+
+        /* ヘッダー */
+        .header {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 250, 252, 0.9));
+            backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 20px;
+            padding: 35px 30px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 
+                0 20px 40px rgba(59, 130, 246, 0.1),
+                0 0 0 1px rgba(255, 255, 255, 0.8),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #3b82f6, #1d4ed8, #1e40af, #1e3a8a, #172554);
+            animation: researchShimmer 4s ease-in-out infinite;
+        }
+
+        @keyframes researchShimmer {
+            0%, 100% { opacity: 0.6; }
+            25% { opacity: 1; }
+            50% { opacity: 0.8; }
+            75% { opacity: 1; }
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #1f2937;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8, #1e40af);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.025em;
+            line-height: 1.1;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: #4b5563;
+            margin-bottom: 25px;
+        }
+
+        .research-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8, #1e40af);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 40px;
+            font-weight: 700;
+            box-shadow: 
+                0 6px 20px rgba(59, 130, 246, 0.3),
+                0 0 0 1px rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+            letter-spacing: 0.025em;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .research-badge::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: slide 2.5s infinite;
+        }
+
+        @keyframes slide {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        /* 統合概要セクション */
+        .integration-overview {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 250, 252, 0.9));
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 
+                0 15px 30px rgba(59, 130, 246, 0.1),
+                0 0 0 1px rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(59, 130, 246, 0.15);
+        }
+
+        .overview-title {
+            color: #3b82f6;
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .overview-card {
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .overview-card:hover {
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.95);
+            border-color: rgba(59, 130, 246, 0.3);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .overview-value {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #3b82f6;
+            margin-bottom: 8px;
+        }
+
+        .overview-label {
+            color: #4b5563;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* システム詳細セクション */
+        .systems-section {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 250, 252, 0.9));
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 
+                0 15px 30px rgba(59, 130, 246, 0.1),
+                0 0 0 1px rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(59, 130, 246, 0.15);
+        }
+
+        .section-title {
+            color: #3b82f6;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-align: center;
+            border-bottom: 2px solid rgba(59, 130, 246, 0.2);
+            padding-bottom: 12px;
+        }
+
+        /* テーブルスタイリング */
+        .systems-table-container {
+            overflow-x: auto;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .systems-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 12px;
+            overflow: hidden;
+            font-size: 0.8rem;
+        }
+
+        .systems-table th {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            padding: 14px 12px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border: none;
+        }
+
+        .systems-table td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            vertical-align: middle;
+        }
+
+        .systems-table tbody tr {
+            transition: all 0.3s ease;
+        }
+
+        .systems-table tbody tr:hover {
+            background: rgba(59, 130, 246, 0.05);
+            transform: scale(1.01);
+        }
+
+        .systems-table tbody tr:nth-child(even) {
+            background: rgba(0, 0, 0, 0.02);
+        }
+
+        /* セルスタイリング */
+        .system-id {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            font-weight: 700;
+            border-radius: 6px;
+            padding: 6px 10px;
+            display: inline-block;
+            min-width: 35px;
+        }
+
+        .system-name {
+            text-align: left;
+            font-weight: 600;
+            color: #1f2937;
+            max-width: 250px;
+        }
+
+        .system-category {
+            background: rgba(59, 130, 246, 0.1);
+            color: #1e40af;
+            padding: 4px 10px;
+            border-radius: 16px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .system-rating {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: white;
+            font-weight: 700;
+            border-radius: 6px;
+            padding: 6px 10px;
+            display: inline-block;
+            min-width: 45px;
+        }
+
+        .system-accuracy {
+            color: #059669;
+            font-weight: 600;
+        }
+
+        .system-response {
+            color: #7c3aed;
+            font-weight: 600;
+        }
+
+        .system-capacity {
+            color: #dc2626;
+            font-weight: 600;
+        }
+
+        .system-uptime {
+            color: #059669;
+            font-weight: 600;
+        }
+
+        .research-level {
+            padding: 6px 12px;
+            border-radius: 16px;
+            font-weight: 700;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-block;
+            min-width: 100px;
+        }
+
+        .research-level.scientific {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+        }
+
+        .research-level.materials {
+            background: linear-gradient(135deg, #06b6d4, #0891b2);
+            color: white;
+        }
+
+        .research-level.space {
+            background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+            color: white;
+        }
+
+        .research-level.medical {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+        }
+
+        .research-level.pharmaceutical {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+        }
+
+        .research-level.manufacturing {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+        }
+
+        .research-level.semiconductor {
+            background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+            color: white;
+        }
+
+        .research-level.processor {
+            background: linear-gradient(135deg, #06b6d4, #0891b2);
+            color: white;
+        }
+
+        .research-level.quality {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+        }
+
+        .research-level.technology {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+        }
+
+        /* システム詳細情報への誘導 */
+        .systems-info-guide {
+            background: rgba(59, 130, 246, 0.05);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .systems-info-guide h3 {
+            color: #3b82f6;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .systems-info-guide p {
+            color: #4b5563;
+            line-height: 1.5;
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        /* 統合効果セクション */
+        .integration-effects {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 250, 252, 0.9));
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 
+                0 15px 30px rgba(59, 130, 246, 0.1),
+                0 0 0 1px rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(59, 130, 246, 0.15);
+        }
+
+        .effects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .effect-card {
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .effect-card:hover {
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.95);
+            border-color: rgba(59, 130, 246, 0.3);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .effect-icon {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+        }
+
+        .effect-title {
+            color: #3b82f6;
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .effect-description {
+            color: #4b5563;
+            line-height: 1.5;
+            font-size: 0.9rem;
+        }
+
+        /* フッター */
+        .footer {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 250, 252, 0.9));
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 
+                0 15px 30px rgba(59, 130, 246, 0.1),
+                0 0 0 1px rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(59, 130, 246, 0.15);
+        }
+
+        .footer-content {
+            color: #4b5563;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .footer-copyright {
+            color: #6b7280;
+            font-size: 0.8rem;
+        }
+
+        /* レスポンシブ対応 */
+        @media (max-width: 1024px) {
+            .systems-table {
+                font-size: 0.75rem;
+            }
+            
+            .systems-table th,
+            .systems-table td {
+                padding: 10px 8px;
+            }
+            
+            .system-name {
+                max-width: 200px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .systems-table-container {
+                margin: 0 -15px;
+                border-radius: 0;
+            }
+            
+            .systems-table {
+                font-size: 0.7rem;
+            }
+            
+            .systems-table th,
+            .systems-table td {
+                padding: 8px 5px;
+            }
+            
+            .system-name {
+                max-width: 150px;
+            }
+
+            .back-button {
+                top: 15px;
+                left: 15px;
+                padding: 10px 16px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 戻るボタン -->
+                    <a href="https://integrated-ai-systems-dashboard.netlify.app" class="back-button">に戻る</a>
+
+    <div class="container">
+        <!-- ヘッダー -->
+        <div class="header">
+            <h1>研究開発（医療系）・科学技術AIシステム群統合センター</h1>
+            <p>医療・科学技術ソリューション - 10システム統合による次世代研究開発技術の実現</p>
+            <div class="research-badge">
+                総合技術レベル: A級 | 統合システム数: 10 | 稼働率: 99.6%以上
+            </div>
+        </div>
+
+        <!-- 統合概要 -->
+        <div class="integration-overview">
+            <h2 class="overview-title">統合システム概要</h2>
+            <div class="overview-grid">
+                <div class="overview-card">
+                    <div class="overview-value">10</div>
+                    <div class="overview-label">統合システム数</div>
+                </div>
+                <div class="overview-card">
+                    <div class="overview-value">4.6</div>
+                    <div class="overview-label">総合評価</div>
+                </div>
+                <div class="overview-card">
+                    <div class="overview-value">99.6%</div>
+                    <div class="overview-label">稼働率</div>
+                </div>
+                <div class="overview-card">
+                    <div class="overview-value">48ms</div>
+                    <div class="overview-label">平均応答時間</div>
+                </div>
+                <div class="overview-card">
+                    <div class="overview-value">A級</div>
+                    <div class="overview-label">技術レベル</div>
+                </div>
+                <div class="overview-card">
+                    <div class="overview-value">24/7</div>
+                    <div class="overview-label">運用体制</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- システム詳細 -->
+        <div class="systems-section">
+            <h2 class="section-title">システム一覧（詳細情報）</h2>
+            <div class="systems-table-container">
+                <table class="systems-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>システム名</th>
+                            <th>カテゴリ</th>
+                            <th>評価</th>
+                            <th>AI精度</th>
+                            <th>応答時間</th>
+                            <th>処理能力</th>
+                            <th>稼働率</th>
+                            <th>研究レベル</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- 研究開発（医療系）・科学技術AIシステム群 (ID: 11-20) -->
+                        <tr>
+                            <td class="system-id">11</td>
+                            <td class="system-name">AI科学計算技術センター</td>
+                            <td class="system-category">scientific</td>
+                            <td class="system-rating">4.8</td>
+                            <td class="system-accuracy">98.9%</td>
+                            <td class="system-response">32ms</td>
+                            <td class="system-capacity">14567.8K</td>
+                            <td class="system-uptime">99.8%</td>
+                            <td class="research-level scientific">SCIENTIFIC</td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="system-id">12</td>
+                            <td class="system-name">AI材料開発技術センター</td>
+                            <td class="system-category">materials</td>
+                            <td class="system-rating">4.7</td>
+                            <td class="system-accuracy">98.6%</td>
+                            <td class="system-response">38ms</td>
+                            <td class="system-capacity">13456.7K</td>
+                            <td class="system-uptime">99.7%</td>
+                            <td class="research-level materials">MATERIALS</td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="system-id">13</td>
+                            <td class="system-name">AI宇宙探査技術センター</td>
+                            <td class="system-category">space</td>
+                            <td class="system-rating">4.9</td>
+                            <td class="system-accuracy">99.2%</td>
+                            <td class="system-response">25ms</td>
+                            <td class="system-capacity">16789.0K</td>
+                            <td class="system-uptime">99.9%</td>
+                            <td class="research-level space">SPACE</td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="system-id">14</td>
+                            <td class="system-name">AI医療診断支援システム</td>
+                            <td class="system-category">medical</td>
+                            <td class="system-rating">4.8</td>
+                            <td class="system-accuracy">98.8%</td>
+                            <td class="system-response">35ms</td>
+                            <td class="system-capacity">12345.6K</td>
+                            <td class="system-uptime">99.8%</td>
+                            <td class="research-level medical">MEDICAL</td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="system-id">15</td>
+                            <td class="system-name">AI創薬・環境技術センター</td>
+                            <td class="system-category">pharmaceutical</td>
+                            <td class="system-rating">4.6</td>
+                            <td class="system-accuracy">98.3%</td>
+                            <td class="system-response">42ms</td>
+                            <td class="system-capacity">11234.5K</td>
+                            <td class="system-uptime">99.6%</td>
+                            <td class="research-level pharmaceutical">PHARMACEUTICAL</td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="system-id">16</td>
+                            <td class="system-name">AI創薬技術センター</td>
+                            <td class="system-category">pharmaceutical</td>
+                            <td class="system-rating">4.5</td>
+                            <td class="system-accuracy">98.0%</td>
+                            <td class="system-response">45ms</td>
+                            <td class="system-capacity">10123.4K</td>
+                            <td class="system-uptime">99.5%</td>
+                            <td class="research-level pharmaceutical">PHARMACEUTICAL</td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="system-id">17</td>
+                            <td class="system-name">AI製造品質管理センター</td>
+                            <td class="system-category">manufacturing</td>
+                            <td class="system-rating">4.4</td>
+                            <td class="system-accuracy">97.7%</td>
+                            <td class="system-response">48ms</td>
+                            <td class="system-capacity">9876.5K</td>
+                            <td class="system-uptime">99.3%</td>
+                            <td class="research-level manufacturing">MANUFACTURING</td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="system-id">18</td>
+                            <td class="system-name">AI製造技術センター</td>
+                            <td class="system-category">manufacturing</td>
+                            <td class="system-rating">4.3</td>
+                            <td class="system-accuracy">97.4%</td>
+                            <td class="system-response">52ms</td>
+                            <td class="system-capacity">9456.7K</td>
+                            <td class="system-uptime">99.2%</td>
+                            <td class="research-level manufacturing">MANUFACTURING</td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="system-id">19</td>
+                            <td class="system-name">AI半導体技術センター</td>
+                            <td class="system-category">semiconductor</td>
+                            <td class="system-rating">4.2</td>
+                            <td class="system-accuracy">97.1%</td>
+                            <td class="system-response">55ms</td>
+                            <td class="system-capacity">9123.4K</td>
+                            <td class="system-uptime">99.1%</td>
+                            <td class="research-level semiconductor">SEMICONDUCTOR</td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="system-id">20</td>
+                            <td class="system-name">AIプロセッサ技術センター</td>
+                            <td class="system-category">processor</td>
+                            <td class="system-rating">4.1</td>
+                            <td class="system-accuracy">96.8%</td>
+                            <td class="system-response">58ms</td>
+                            <td class="system-capacity">8987.6K</td>
+                            <td class="system-uptime">99.0%</td>
+                            <td class="research-level processor">PROCESSOR</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- システム詳細情報への誘導 -->
+            <div class="systems-info-guide">
+                <h3> システム詳細情報</h3>
+                <p>各システムの詳細な性能指標、主要機能、統合効果については、以下のセクションでご確認いただけます。</p>
+            </div>
+        </div>
+
+        <!-- 統合効果 -->
+        <div class="integration-effects">
+            <h2 class="section-title">統合システム効果</h2>
+            <div class="effects-grid">
+                <div class="effect-card">
+                    <div class="effect-icon"></div>
+                    <div class="effect-title">科学計算・材料開発</div>
+                    <div class="effect-description">
+                        10システムの統合により、科学計算から材料開発まで、研究開発の基盤技術を網羅。
+                        高度な計算能力と材料設計技術を実現。
+                    </div>
+                </div>
+                <div class="effect-card">
+                    <div class="effect-icon"></div>
+                    <div class="effect-title">宇宙探査・医療診断</div>
+                    <div class="effect-description">
+                        AI宇宙探査技術センターと医療診断支援システムによる革新的技術。
+                        宇宙開発と医療技術の融合を実現。
+                    </div>
+                </div>
+                <div class="effect-card">
+                    <div class="effect-icon"></div>
+                    <div class="effect-title">創薬・環境技術</div>
+                    <div class="effect-description">
+                        AI創薬・環境技術センターによる新薬開発と環境保護技術。
+                        持続可能な医療・環境ソリューションを実現。
+                    </div>
+                </div>
+                <div class="effect-card">
+                    <div class="effect-icon"></div>
+                    <div class="effect-title">製造・品質管理</div>
+                    <div class="effect-description">
+                        AI製造技術センターと品質管理センターによる高度な製造技術。
+                        高品質・高効率な製造プロセスを実現。
+                    </div>
+                </div>
+                <div class="effect-card">
+                    <div class="effect-icon"></div>
+                    <div class="effect-title">半導体・プロセッサ</div>
+                    <div class="effect-description">
+                        AI半導体技術センターとプロセッサ技術センターによる次世代チップ技術。
+                        高性能・低消費電力の電子デバイスを実現。
+                    </div>
+                </div>
+                <div class="effect-card">
+                    <div class="effect-icon"></div>
+                    <div class="effect-title">統合研究開発</div>
+                    <div class="effect-description">
+                        10システムの統合研究開発による技術革新。
+                        分野横断的な研究開発と技術融合を実現。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- フッター -->
+        <div class="footer">
+            <div class="footer-content">
+                <p>研究開発（医療系）・科学技術AIシステム群統合センター</p>
+                <p>医療・科学技術ソリューション - 10システム統合による次世代研究開発技術の実現</p>
+                <p>作成者: OGAWA SEIJI | ステータス: 稼働中 - 全システム最適化完了</p>
+            </div>
+            <div class="footer-copyright">
+                <p>&copy; 2025 研究開発（医療系）・科学技術AIシステム群統合センター. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // システム詳細表示のアニメーション
+        document.addEventListener('DOMContentLoaded', function() {
+            const systemRows = document.querySelectorAll('.systems-table tbody tr');
+            
+            // 行の順次表示アニメーション
+            systemRows.forEach((row, index) => {
+                setTimeout(() => {
+                    row.style.opacity = '0';
+                    row.style.transform = 'translateY(30px)';
+                    row.style.transition = 'all 0.6s ease';
+                    
+                    setTimeout(() => {
+                        row.style.opacity = '1';
+                        row.style.transform = 'translateY(0)';
+                    }, 100);
+                }, index * 200);
+            });
+
+            // ホバー効果の強化
+            systemRows.forEach(row => {
+                row.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-2px) scale(1.01)';
+                });
+                
+                row.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+        });
+
+        // パフォーマンス指標のアニメーション
+        function animateMetrics() {
+            const metricValues = document.querySelectorAll('.metric-value');
+            
+            metricValues.forEach(value => {
+                const finalValue = value.textContent;
+                const numericValue = parseFloat(finalValue);
+                
+                if (!isNaN(numericValue)) {
+                    let currentValue = 0;
+                    const increment = numericValue / 50;
+                    
+                    const timer = setInterval(() => {
+                        currentValue += increment;
+                        if (currentValue >= numericValue) {
+                            currentValue = numericValue;
+                            clearInterval(timer);
+                        }
+                        
+                        if (finalValue.includes('%')) {
+                            value.textContent = currentValue.toFixed(1) + '%';
+                        } else if (finalValue.includes('ms')) {
+                            value.textContent = currentValue.toFixed(1) + 'ms';
+                        } else if (finalValue.includes('K')) {
+                            value.textContent = currentValue.toFixed(1) + 'K';
+                        } else {
+                            value.textContent = currentValue.toFixed(1);
+                        }
+                    }, 50);
+                }
+            });
+        }
+
+        // ページ読み込み完了後にメトリクスアニメーション開始
+        window.addEventListener('load', function() {
+            setTimeout(animateMetrics, 1000);
+        });
+    </script>
+</body>
+</html>
